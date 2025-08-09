@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เลิกมุบมิบบบ</title>
+  <style>
+    body{
+      font-family:'Kanit',sans-serif;
+      background:repeating-linear-gradient(45deg,#add8e6,#c7b6f3 40px,#fff 40px,#fff 80px);
+      display:flex;justify-content:center;align-items:center;height:100vh;margin:0;
+    }
+    .box{background:#fff;padding:20px;border-radius:20px;text-align:center;box-shadow:0 0 15px rgba(0,0,0,.1);width:300px;}
+    img{width:180px;height:180px;object-fit:cover;border-radius:15px;}
+    h2{margin:15px 0;font-size:1.2em;}
+    .buttons{margin-top:15px;}
+    button{padding:10px 20px;margin:5px;border-radius:10px;border:none;font-size:1em;cursor:pointer;transition:.2s;}
+    .yes{background:#ff5e5e;color:#fff;}
+    .no{background:#7d6cc9;color:#fff;}
+    .home{font-size:24px;border:none;background:none;margin-top:10px;cursor:pointer;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <img id="catImage" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcG9rbmh5a29tcGw2bnc5N2RmMWY3b2d6bnJwNWhkNWRhODBncTZoNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Lv2VhwHrt6ljhvZ6LF/giphy.gif" alt="">
+    <h2 id="text">เธอเริ่มชอบเค้าบ้างอะยางง</h2>
+    <div class="buttons" id="btnBox">
+      <button id="yesBtn" class="yes">ชอบแล้ว</button>
+      <button id="noBtn" class="no">ยังอะ</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const catImg = document.getElementById("catImage");
+    const textEl = document.getElementById("text");
+    const btnBox = document.getElementById("btnBox");
+
+    let yesScale = 1;
+    let step = 0;
+
+    const images = [
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNm1laTdzdm45NTV6b2gzNHNlMWcyaHZpZnZnZW9mNTN3ODhlMWNpaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26xBvTEd6inAcaMPS/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXM4aXhwbXc3ZDhhYXR5MWM1ZWs4bG50aWJ6bHdjdGdoMXl0OHd3aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/cBIs13pPFnbRvnt4Rc/giphy.gif",
+      "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGkwanY2aTM1ZnM2NXU4MXY5bWkyczF1bzl0dWtrZXFiYmp6NjU0aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wlZbYS5GZthOgHhrgf/giphy.gif",
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcXppeXh0Z2VjZDBiaG9qdDhoOTZ4MHpzbGJkaTM2bTg1YnBrYXlrYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/10TeW4StHyQSUU/giphy.gif",
+      "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnZwYWFmenVod2V4OWlkOHY3cDdxMGM5MWp3ZXZnZ2JseDRwa2V5biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/B5h5aF20raM0pktwzp/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGplaHBxMGpjMGxoa3ducGM4cWR2ZWFidXZxeGlheXEwb29xZ3h5aSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26uf1EUQzKKGcIhJS/giphy.gif"
+    ];
+
+    const texts = [
+      "อันนี้ไม่ใช่ ตอบใหม่!",
+      "แน่ะ ยังตอบผิดอีก!",
+      "อย่าแกล้งเค้าสิ เอาดีๆ 😳🥺",
+      "ซักจะหงุดสะหงิดละนะ",
+      "ให้ตอบใหม่เธอเริ่มชอบเค้าบ้างอะยางง",
+      "ยังกดมาได้อีกก",
+      "เก่งเกิ้นนนน",
+      "พอละๆๆๆๆ",
+      "ยังอีกกก",
+      "เค้าจะลบปุ่มละนะ",
+      "แหนะะะ",
+      "มันจะวนนน"
+    ];
+
+    const finalImage  = "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHo1ajVsYW50MjIxN2kxZXdsdmN4cmgwOTM1NG5leXgxcDh3YmQ5ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3jN3GziOKUEmI/giphy.gif";
+    const finalText   = "จะเลิกมุบมิบแล้วบอกเค้ามั้ยย";
+    const rejectImage = "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbGFwMXF3YXVubHBhYWVjYXl4Y2M2YWNxN2xrdmM3N3FzbG9hZzJ1ayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1jWbzlKAweG85mBzh1/giphy.gif";
+    const rejectText  = "อื้ออๆแล้วแต่<br>แต่จะจีบต่อไปปป";
+    const coupleImage = "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzBocmxtNHF0a2R1YTF3cWZkdmg1ZHhhOGE4YXRqbnd1cmY1aHhkMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3ndAvMC5LFPNMCzq7m/giphy.gif";
+    const coupleText  = "บอกมาในแชทเลยยย";
+
+    noBtn.addEventListener("click", () => {
+      step++;
+      const imgIdx = step % images.length;
+      const txtIdx = step % texts.length;
+      catImg.src = images[imgIdx];
+      textEl.innerHTML = texts[txtIdx];
+      yesScale += 0.3;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      catImg.src = finalImage;
+      textEl.innerHTML = finalText;
+      btnBox.innerHTML = `
+        <button class="yes" id="acceptBtn">บอกได้สิ</button>
+        <button class="no"  id="declineBtn">มุบมิบต่อไปป</button>
+      `;
+
+      document.getElementById("acceptBtn").addEventListener("click", () => {
+        catImg.src = coupleImage;
+        textEl.innerHTML = coupleText;
+        btnBox.innerHTML = `<button class="home" onclick="location.reload()">🏠</button>`;
+      });
+
+      document.getElementById("declineBtn").addEventListener("click", () => {
+        catImg.src = rejectImage;
+        textEl.innerHTML = rejectText;
+        btnBox.innerHTML = `<button class="home" onclick="location.reload()">🏠</button>`;
+      });
+    });
+  </script>
+</body>
+</html>
